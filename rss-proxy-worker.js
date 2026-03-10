@@ -141,6 +141,13 @@ function parseRSS(xml, feedUrl, maxItems) {
         ),
         enclosure: extractEnclosure(item),
         categories: extractAll(item, "category").map((c) => c.trim()),
+        episode: extractTag(item, "itunes:episode"),
+        episodeType: extractTag(item, "itunes:episodeType"),
+        season: extractTag(item, "itunes:season"),
+        duration: extractTag(item, "itunes:duration"),
+        explicit: extractTag(item, "itunes:explicit"),
+        itunesTitle: extractTag(item, "itunes:title"),
+        itunesImage: extractItunesImage(item),
       })),
   };
 }
@@ -172,6 +179,11 @@ function extractThumbnail(item) {
   const m =
     item.match(/<media:thumbnail[^>]+url=["']([^"']+)["']/i) ||
     item.match(/<media:content[^>]+url=["']([^"']+)["']/i);
+  return m ? m[1] : "";
+}
+
+function extractItunesImage(item) {
+  const m = item.match(/<itunes:image[^>]+href=["']([^"']+)["']/i);
   return m ? m[1] : "";
 }
 
