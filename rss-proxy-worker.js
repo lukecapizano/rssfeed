@@ -155,12 +155,14 @@ function parseRSS(xml, feedUrl, maxItems) {
 // ─── XML HELPERS ─────────────────────────────────────────────────────────────
 
 function extractTag(xml, tag) {
-  const m = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+  const escapedTag = tag.replace(":", "\\:");
+  const m = xml.match(new RegExp(`<${escapedTag}[^>]*>([\\s\\S]*?)<\/${escapedTag}>`, "i"));
   return m ? stripCdata(m[1].trim()) : "";
 }
 
 function extractAll(xml, tag) {
-  return xml.match(new RegExp(`<${tag}[\\s>][\\s\\S]*?<\\/${tag}>`, "gi")) || [];
+  const escapedTag = tag.replace(":", "\\:");
+  return xml.match(new RegExp(`<${escapedTag}[\s>][\\s\\S]*?<\/${escapedTag}>`, "gi")) || [];
 }
 
 function extractAtomLink(xml) {
