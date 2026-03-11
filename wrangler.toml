@@ -1,3 +1,6 @@
 name = "rssfeed"
 main = "rss-proxy-worker.js"
 compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://app.hubspot.com,https://www.soundstripe.com"
