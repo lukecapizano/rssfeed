@@ -2,5 +2,6 @@ name = "rssfeed"
 main = "rss-proxy-worker.js"
 compatibility_date = "2024-01-01"
 
+# Set ALLOWED_ORIGINS in the Cloudflare dashboard (Workers > Settings > Variables)
+# rather than here, since this repository is public.
 [vars]
-ALLOWED_ORIGINS = "https://app.hubspot.com,https://www.soundstripe.com,https://4192879.hubspotpreview-na1.com"

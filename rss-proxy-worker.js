@@ -19,6 +19,7 @@
 const CACHE_SECONDS = 300;
 const HARD_MAX_ITEMS = 100;
 const DEFAULT_MAX_ITEMS = 20;
+const MAX_FEED_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export default {
   async fetch(request, env) {
@@ -87,6 +88,11 @@ export default {
         return json({ error: `Feed returned HTTP ${feedResponse.status}` }, 502, corsHeaders);
       }
 
+      const contentLength = feedResponse.headers.get("content-length");
+      if (contentLength && parseInt(contentLength, 10) > MAX_FEED_BYTES) {
+        return json({ error: "Feed too large" }, 413, corsHeaders);
+      }
+
       const xml = await feedResponse.text();
       const result = parseRSS(xml, rssUrl, maxItems);
 
@@ -102,7 +108,8 @@ export default {
 
       return json(result, 200, corsHeaders);
     } catch (err) {
-      return json({ error: "Failed to fetch or parse feed", detail: err.message }, 502, corsHeaders);
+      console.error("Feed fetch/parse error:", err.message);
+      return json({ error: "Failed to fetch or parse feed" }, 502, corsHeaders);
     }
   },
 };
