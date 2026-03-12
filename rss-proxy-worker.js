@@ -45,7 +45,7 @@ export default {
       return json({ error: "Method not allowed" }, 405, corsHeaders);
     }
 
-    if (allowedOrigins.length > 0 && origin && !allowedOrigins.includes(origin)) {
+    if (!origin || (allowedOrigins.length > 0 && !allowedOrigins.includes(origin))) {
       return json({ error: "Origin not allowed" }, 403, corsHeaders);
     }
 
