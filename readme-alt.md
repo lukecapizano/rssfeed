@@ -39,5 +39,3 @@ Below the settings are the [environment variables](https://developers.cloudflare
 ## Resources
 
 [Cloudflare Worker Docs](https://developers.cloudflare.com/workers/)
-
-name
