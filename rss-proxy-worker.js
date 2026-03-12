@@ -140,7 +140,7 @@ function parseRSS(xml, feedUrl, maxItems) {
           extractTag(item, "summary")
         ),
         enclosure: extractEnclosure(item),
-        categories: extractAll(item, "category").map((c) => c.trim()),
+        categories: extractAll(item, "category").map((c) => extractTag(c, "category")),
         episode: extractTag(item, "itunes:episode"),
         episodeType: extractTag(item, "itunes:episodeType"),
         season: extractTag(item, "itunes:season"),
@@ -155,14 +155,12 @@ function parseRSS(xml, feedUrl, maxItems) {
 // ─── XML HELPERS ─────────────────────────────────────────────────────────────
 
 function extractTag(xml, tag) {
-  const escapedTag = tag.replace(":", "\\:");
-  const m = xml.match(new RegExp(`<${escapedTag}[^>]*>([\\s\\S]*?)<\/${escapedTag}>`, "i"));
+  const m = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
   return m ? stripCdata(m[1].trim()) : "";
 }
 
 function extractAll(xml, tag) {
-  const escapedTag = tag.replace(":", "\\:");
-  return xml.match(new RegExp(`<${escapedTag}[\s>][\\s\\S]*?<\/${escapedTag}>`, "gi")) || [];
+  return xml.match(new RegExp(`<${tag}[\\s>][\\s\\S]*?<\\/${tag}>`, "gi")) || [];
 }
 
 function extractAtomLink(xml) {
@@ -190,7 +188,7 @@ function extractItunesImage(item) {
 }
 
 function extractEnclosure(item) {
-  const m = item.match(/<enclosure([^>]+)\/>/i);
+  const m = item.match(/<enclosure([^>]+)\/?>/i);
   if (!m) return null;
   const a = m[1];
   return {
