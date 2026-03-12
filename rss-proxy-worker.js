@@ -14,6 +14,7 @@
  * ENVIRONMENT VARIABLES (Workers → Settings → Variables):
  *   ALLOWED_ORIGINS   Comma-separated origins: "https://mysite.com,https://yourportal.hs-sites.com"
  *   MAX_ITEMS         Max feed items to return, default 20
+ *   ALLOWED_FEED_DOMAINS  Comma-separated domains: "feeds.riverside.fm,anchor.fm"
  */
 
 const CACHE_SECONDS = 300;
@@ -60,6 +61,14 @@ export default {
       if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
     } catch {
       return json({ error: "Invalid rss_url" }, 400, corsHeaders);
+    }
+
+    const allowedDomains = parseList(env.ALLOWED_FEED_DOMAINS);
+    if (allowedDomains.length > 0) {
+      const feedHost = new URL(rssUrl).hostname;
+      if (!allowedDomains.some((domain) => feedHost === domain || feedHost.endsWith("." + domain))) {
+        return json({ error: "Feed domain not allowed" }, 403, corsHeaders);
+      }
     }
 
     const maxItems = Math.min(

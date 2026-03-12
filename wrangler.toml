@@ -4,3 +4,4 @@ compatibility_date = "2024-01-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://app.hubspot.com,https://www.soundstripe.com,https://4192879.hubspotpreview-na1.com"
+ALLOWED_FEED_DOMAINS = ""
